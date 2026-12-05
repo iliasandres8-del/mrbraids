@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-05T22:05:15.647Z",
+        "reason": "user confirmed: Andrés eligió la versión animada (con la cinta de servicios) sobre la seria"
+      }
+    ]
+  }
+}

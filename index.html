@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mr. Braids</title>
+<meta name="description" content="Mr. Braids, barbería en Soledad. Reserva tu corte en un minuto.">
+<meta name="theme-color" content="#E0322B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<!-- 1. INICIO -->
+<div class="vista" id="v-inicio">
+  <div class="wrap">
+    <header class="top"><span class="logo">MR. BRAIDS</span><a class="btn small" href="#reservar">Reservar</a></header>
+    <div class="hero">
+      <div><h1 aria-label="Mr. Braids"><span class="ln"><span>MR.</span></span><span class="ln"><span>BRAIDS</span></span></h1></div>
+      <div class="poste" aria-hidden="true"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div>
+    </div>
+    <p class="lead">Cortes y barba en Soledad, dentro del conjunto Manantiales del Sevilla. Separa tu hora en un minuto y llegas sin hacer fila.</p>
+    <a class="gran" href="#reservar">
+      <div><b>RESERVA YA</b><span>Escoge servicio, día y hora</span></div>
+      <span class="flecha" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141A33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+    </a>
+    <div class="datos"><span><b>5.0</b> en reseñas</span><span>Corte desde <b id="desde">$20.000</b></span></div>
+  </div>
+  <div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
+  <div class="wrap">
+    <div class="sec-h"><h2>Servicios</h2><p>Toca uno para reservarlo</p></div>
+    <div class="servicios" id="lista-serv"><p class="cargando">Cargando servicios…</p></div>
+  </div>
+</div>
+
+<!-- 2. RESERVAR -->
+<div class="vista" id="v-reservar" hidden>
+  <div class="cab-res"><div class="wrap"><h1>RESERVA TU CITA</h1><p>En un minuto. Pagas en la barbería.</p></div></div>
+  <div class="wrap">
+    <div id="reservas-cerradas" class="cerrado" hidden>Las reservas en línea están cerradas por ahora. Escríbele al barbero por WhatsApp.</div>
+    <div class="pasito"><i>1</i>¿Qué te haces?</div>
+    <div class="chips" id="chips" role="group" aria-label="Escoge el servicio"></div>
+    <div class="pasito"><i>2</i>¿Qué día?</div>
+    <div class="dias" id="dias" role="group" aria-label="Escoge el día"></div>
+    <div class="pasito"><i>3</i><span id="t-horas">¿A qué hora?</span></div>
+    <div id="zona-horas"></div>
+    <div class="pasito"><i>4</i>Tus datos</div>
+    <form class="form" id="form" novalidate>
+      <div><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" required maxlength="60" placeholder="Ej: Carlos"></div>
+      <div><label for="cel">Tu celular</label><input id="cel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="300 000 0000"></div>
+      <label class="check" for="ok-wa"><input id="ok-wa" type="checkbox" checked>Acepto que Mr. Braids guarde mis datos y me escriba por WhatsApp para recordarme la cita y avisarme de promociones.</label>
+      <p class="error" id="error" role="alert" hidden></p>
+      <div class="resumen">
+        <div class="txt"><b id="r-serv">Escoge un servicio</b><span id="r-det">Escoge la hora</span></div>
+        <button class="btn" id="r-btn" type="submit" disabled>Confirmar</button>
+      </div>
+    </form>
+    <div id="hecho"></div>
+  </div>
+</div>
+
+<!-- 3. CÓMO LLEGAR -->
+<div class="vista" id="v-llegar" hidden>
+  <div class="wrap">
+    <header class="top"><span class="logo">MR. BRAIDS</span></header>
+    <div class="sec-h" style="margin-top:10px"><h2>Cómo llegar</h2></div>
+    <div class="ubic">
+      <button class="btn rojo" type="button" id="b-ubic">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+        Usar mi ubicación
+      </button>
+      <p class="nota" id="ubic-msg">Te mostramos la ruta desde donde estás hasta el conjunto.</p>
+      <div id="mapa-real" hidden></div>
+      <p class="ruta-info" id="ruta-info" hidden></p>
+    </div>
+    <div class="sec-h" style="margin-top:22px"><h2 style="font-size:22px">Ya en el conjunto</h2><button class="btn small ghost" type="button" id="repetir">Ver de nuevo</button></div>
+    <div class="mapa-caja">
+      <svg id="mapa" viewBox="0 0 360 440" role="img" aria-label="Mapa dibujado: de la Carrera 12 a la portería de Manantiales del Sevilla, por la Calle 75 hasta la Casa 23 de la Manzana 1">
+        <rect x="0" y="0" width="360" height="440" fill="#DDEBD8"/>
+        <rect x="0" y="54" width="360" height="52" fill="#141A33"/>
+        <line x1="0" y1="80" x2="360" y2="80" stroke="#FBFAF6" stroke-width="3" stroke-dasharray="14 12"/>
+        <text x="14" y="44" font-family="Figtree, sans-serif" font-size="14" font-weight="800" fill="#141A33">Carrera 12</text>
+        <rect x="56" y="138" width="288" height="284" rx="22" fill="#F3F6EE" stroke="#141A33" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="72" y="410" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="#4C5470">Manantiales del Sevilla</text>
+        <rect x="76" y="232" width="84" height="66" rx="8" fill="#E9EBF3" stroke="#141A33" stroke-width="2"/>
+        <text x="118" y="270" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="#4C5470">Manzana 2</text>
+        <rect x="76" y="318" width="84" height="66" rx="8" fill="#E9EBF3" stroke="#141A33" stroke-width="2"/>
+        <text x="118" y="356" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="#4C5470">Manzana 3</text>
+        <rect x="214" y="248" width="114" height="62" rx="8" fill="#E9EBF3" stroke="#141A33" stroke-width="2"/>
+        <text x="271" y="284" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="700" fill="#4C5470">Manzana 1</text>
+        <circle cx="300" cy="180" r="16" fill="#B8D6AE"/><circle cx="320" cy="200" r="11" fill="#B8D6AE"/><circle cx="96" cy="182" r="13" fill="#B8D6AE"/>
+        <rect x="170" y="126" width="44" height="24" rx="6" fill="#FFC83D" stroke="#141A33" stroke-width="2"/>
+        <text x="222" y="143" font-family="Figtree, sans-serif" font-size="13" font-weight="800" fill="#141A33">Portería</text>
+        <text x="214" y="198" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="#141A33">Calle 75</text>
+        <path class="ruta-base" d="M192 80 L192 190 Q192 206 208 206 L276 206 Q292 206 292 222 L292 336"/>
+        <path class="ruta" id="ruta" d="M192 80 L192 190 Q192 206 208 206 L276 206 Q292 206 292 222 L292 336"/>
+        <circle class="pulso" cx="292" cy="352" r="12" fill="#E0322B"/>
+        <g class="pin" id="pin"><path d="M292 356c-12-14-20-24-20-34a20 20 0 0 1 40 0c0 10-8 20-20 34z" fill="#E0322B" stroke="#141A33" stroke-width="2.5"/><circle cx="292" cy="321" r="7" fill="#FBFAF6"/></g>
+        <rect x="236" y="364" width="112" height="30" rx="15" fill="#141A33"/>
+        <text x="292" y="384" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="800" fill="#FBFAF6">Casa 23</text>
+        <circle id="yo" cx="192" cy="80" r="9" fill="#2F55E4" stroke="#FBFAF6" stroke-width="3"/>
+      </svg>
+    </div>
+    <ol class="pasos" id="pasos">
+      <li class="paso on"><span class="n" aria-hidden="true">1</span><div><b>Llega al conjunto Manantiales del Sevilla</b><span>Cra. 12 #74, Soledad, Atlántico.</span></div></li>
+      <li class="paso"><span class="n" aria-hidden="true">2</span><div><b>Entra por la portería</b><span>Dile al portero que vas a Mr. Braids, en la Casa 23 de la Manzana 1.</span></div></li>
+      <li class="paso"><span class="n" aria-hidden="true">3</span><div><b>Sigue por la Calle 75</b><span>Camina por la calle interna hasta la Manzana 1.</span></div></li>
+      <li class="paso"><span class="n" aria-hidden="true">4</span><div><b>Llegaste: Casa 23, Manzana 1</b><span>Ahí queda Mr. Braids.</span></div></li>
+    </ol>
+    <div class="dir">
+      <p>Manantiales del Sevilla<br><span class="sub">Casa 23, Manzana 1, Calle 75 · Cra. 12 #74, Soledad</span></p>
+      <a class="btn small" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.903081%2C-74.8137597&amp;travelmode=driving" target="_blank" rel="noopener">Ir con Google Maps</a>
+    </div>
+    <div class="bloque">
+      <div class="sec-h"><h2>Horario</h2><p>Toca una hora verde para reservar</p></div>
+      <div class="leyenda"><span><i class="c-libre"></i>Libre</span><span><i class="c-ocupada"></i>Ocupado</span><span><i class="c-descanso"></i>Descanso</span><span><i class="c-cerrada"></i>Cerrado</span></div>
+      <div class="tabla" id="tabla" aria-label="Disponibilidad por hora en los próximos 7 días"></div>
+      <div class="horas-dia" id="horas-dia"></div>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" aria-label="Secciones">
+  <div class="in">
+    <a class="tab" href="#inicio" data-v="inicio"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</a>
+    <a class="tab-res" href="#reservar" data-v="reservar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>RESERVAR</a>
+    <a class="tab" href="#llegar" data-v="llegar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script src="comun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

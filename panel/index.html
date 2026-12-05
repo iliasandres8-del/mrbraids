@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panel Mr. Braids</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E0322B">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+
+<!-- ENTRAR -->
+<div class="vista wrap" id="v-entrar" hidden>
+  <div class="entrar">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+      <h1>MR.<br><span>BRAIDS</span></h1>
+      <div class="poste" aria-hidden="true" style="width:40px;height:120px;border-radius:20px"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div>
+    </div>
+    <p style="font-size:17px">Panel privado del barbero. Escribe tu correo y te llega un enlace para entrar, sin contraseña.</p>
+    <form id="f-entrar" style="display:grid;gap:14px">
+      <div class="campo"><label for="u">Correo</label><input id="u" type="email" autocomplete="email" required placeholder="tucorreo@gmail.com"></div>
+      <button class="btn rojo" type="submit" style="min-height:56px;font-size:17px">Enviarme el enlace</button>
+      <p class="msg" id="entrar-msg" hidden></p>
+    </form>
+  </div>
+</div>
+
+<!-- AGENDA -->
+<div class="vista" id="v-agenda" hidden>
+  <div class="cab"><div class="wrap"><div><small id="fecha-hoy">Hoy</small><h1>¡QUÉ MÁS, STIVER!</h1></div><div class="poste" aria-hidden="true"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div></div></div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi lleno"><b id="k-citas">0</b><span>citas</span></div>
+      <div class="kpi"><b id="k-plata">$0</b><span>por cobrar</span></div>
+      <div class="kpi"><b id="k-libres">0</b><span>horas libres</span></div>
+    </div>
+    <div class="dias" id="dias" role="group" aria-label="Escoge el día"></div>
+    <div class="tit"><h2 id="t-agenda">Agenda</h2><button class="btn small ghost" type="button" id="b-bloq">Bloquear hora</button></div>
+    <div class="citas" id="citas"><p class="vacio">Cargando…</p></div>
+  </div>
+  <button class="flot" type="button" aria-label="Agregar una cita a mano" id="b-nueva"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</div>
+
+<!-- CLIENTES -->
+<div class="vista" id="v-clientes" hidden>
+  <div class="cab"><div class="wrap"><div><small>Tu base de clientes</small><h1>CLIENTES</h1></div><div class="poste" aria-hidden="true"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div></div></div>
+  <div class="wrap">
+    <label for="buscar" style="position:absolute;left:-9999px">Buscar cliente</label>
+    <input class="buscar" id="buscar" type="search" placeholder="Buscar por nombre o celular">
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar clientes"></div>
+    <div class="aviso" id="aviso-perdidos" hidden>
+      <p><b id="n-perdidos"></b>Mándales un "te extrañamos" por WhatsApp.</p>
+      <button class="btn small" type="button" id="b-escribir">Escribirles</button>
+    </div>
+    <div class="clientes" id="clientes"></div>
+  </div>
+</div>
+
+<!-- CAJA -->
+<div class="vista" id="v-caja" hidden>
+  <div class="cab"><div class="wrap"><div><small>Lo que entra y lo que sale</small><h1>CAJA</h1></div><div class="poste" aria-hidden="true"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div></div></div>
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="Periodo" id="seg"></div>
+    <div class="total"><small id="t-lbl">Ganado</small><b id="t-val">$0</b><div class="sub"><span id="t-cortes">0 servicios</span><span id="t-gastos">Gastos $0</span><span id="t-neto">Te queda $0</span></div></div>
+    <div class="tit"><h2>Últimos 7 días</h2></div>
+    <div class="barras" id="barras" aria-label="Ganancia por día"></div>
+    <div class="tit"><h2>Lo que más vendes</h2></div>
+    <ul class="lista" id="top"></ul>
+    <div class="tit"><h2>Gastos</h2><button class="btn small ghost" type="button" id="b-gasto">Agregar gasto</button></div>
+    <ul class="lista" id="gastos"></ul>
+  </div>
+</div>
+
+<!-- MÁS -->
+<div class="vista" id="v-mas" hidden>
+  <div class="cab"><div class="wrap"><div><small>Todo tu negocio</small><h1>MÁS</h1></div><div class="poste" aria-hidden="true"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div></div></div>
+  <div class="wrap">
+    <div class="tit"><h2>Reservas</h2></div>
+    <div class="avisos">
+      <label class="sw" for="s-abiertas"><div><b>Reservas en línea</b><span>Si lo apagas, nadie puede reservar en la página</span></div><input id="s-abiertas" type="checkbox"></label>
+    </div>
+    <div class="tit"><h2>Mi negocio</h2></div>
+    <div class="grid" id="g-negocio"></div>
+    <div class="tit"><h2>Próximamente</h2></div>
+    <div class="grid" id="g-pronto"></div>
+    <div class="tit"><h2>Mensajes automáticos</h2><p>Por WhatsApp</p></div>
+    <p class="mini" style="margin-bottom:10px">Se activan cuando conectemos el número de WhatsApp del negocio. Mientras tanto, desde Clientes le escribes a cada uno con un toque.</p>
+    <div class="avisos" id="avisos"></div>
+    <div class="tit"><h2>Cuenta</h2></div>
+    <div style="display:grid;gap:8px">
+      <a class="btn ghost" href="../" target="_blank" rel="noopener">Ver la página de clientes</a>
+      <button class="btn ghost" type="button" id="b-salir">Cerrar sesión</button>
+    </div>
+  </div>
+</div>
+
+<nav class="nav" id="nav" aria-label="Secciones del panel" hidden>
+  <div class="in">
+    <a class="tab" href="#agenda" data-v="agenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+    <a class="tab" href="#clientes" data-v="clientes"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-3.9 3.1-7 7-7s7 3.1 7 7M17 4a4 4 0 0 1 0 8M22 21c0-2.8-1.6-5.2-4-6.3"/></svg>Clientes<span class="num" id="badge" hidden>0</span></a>
+    <a class="tab" href="#caja" data-v="caja"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg>Caja</a>
+    <a class="tab" href="#mas" data-v="mas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Más</a>
+  </div>
+</nav>
+
+<dialog class="hoja" id="hoja" aria-labelledby="hoja-t"><h3 id="hoja-t"></h3><div id="hoja-c"></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="../config.js"></script>
+<script src="../comun.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

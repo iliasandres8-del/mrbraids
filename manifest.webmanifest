@@ -1,0 +1,9 @@
+{
+  "name": "Mr. Braids",
+  "short_name": "Mr. Braids",
+  "start_url": "./#inicio",
+  "display": "standalone",
+  "background_color": "#FBFAF6",
+  "theme_color": "#E0322B",
+  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
