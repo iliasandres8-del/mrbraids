@@ -151,7 +151,7 @@
     var h = document.getElementById("hecho");
     h.innerHTML = "";
     var txt = "¡Listo, " + esc(nombre.split(" ")[0]) + "!";
-    var det = esc(s.nombre) + " el " + U.DL[f.getDay()].toLowerCase() + " " + f.getDate() + " de " + U.MESL[f.getMonth()] + " a las " + U.hhmm(hora) + ". Llega 5 minutos antes. Pagas en la barbería: " + plata(s.precio) + ".";
+    var det = esc(s.nombre) + " el " + U.DL[f.getDay()].toLowerCase() + " " + f.getDate() + " de " + U.MESL[f.getMonth()] + " a las " + U.hhmm(hora) + " Llega 5 minutos antes. Pagas en la barbería: " + plata(s.precio) + ".";
     var ok = el("div", "ok", "<h3>" + txt + "</h3><p>" + det + '</p><div class="acciones"><a class="btn small" href="#llegar">Cómo llegar</a></div>');
     if (MB.whatsapp) {
       var a = el("a", "btn small", "Avisarle al barbero");
