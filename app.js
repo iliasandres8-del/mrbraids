@@ -220,18 +220,35 @@
 
   // ---------- mapa dibujado del conjunto ----------
   var ruta = document.getElementById("ruta"), yo = document.getElementById("yo"), pin = document.getElementById("pin");
-  var pasos = Array.prototype.slice.call(document.querySelectorAll(".paso"));
-  var largo = ruta.getTotalLength();
-  ruta.style.strokeDasharray = largo;
+  var pasos = [], marcas = [], largo = 0;
   var quieto = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function ponerModo(modo) {
+    document.querySelectorAll(".modos .chip").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.modo === modo ? "true" : "false"); });
+    document.querySelectorAll("ol.pasos").forEach(function (ol) {
+      var es = ol.dataset.modo === modo;
+      ol.hidden = !es;
+      if (es) {
+        ruta.setAttribute("d", ol.dataset.ruta);
+        marcas = ol.dataset.marcas.split(",").map(Number);
+        pasos = Array.prototype.slice.call(ol.querySelectorAll(".paso"));
+      }
+    });
+    document.getElementById("base-pie").toggleAttribute("hidden", modo !== "pie");
+    document.getElementById("base-carro").toggleAttribute("hidden", modo !== "carro");
+    largo = ruta.getTotalLength();
+    ruta.style.strokeDasharray = largo;
+  }
   function dibujar(p) {
     p = Math.max(0, Math.min(1, p));
     ruta.style.strokeDashoffset = largo * (1 - p);
     var pt = ruta.getPointAtLength(largo * p);
     yo.setAttribute("cx", pt.x); yo.setAttribute("cy", pt.y);
-    var marcas = [0, 0.18, 0.55, 0.97];
     pasos.forEach(function (li, j) { li.classList.toggle("on", p >= marcas[j]); });
   }
+  document.querySelectorAll(".modos .chip").forEach(function (b) {
+    b.addEventListener("click", function () { ponerModo(b.dataset.modo); recorrer(); });
+  });
+  ponerModo("pie");
   var anim = null;
   function recorrer() {
     if (anim) cancelAnimationFrame(anim);
