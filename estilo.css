@@ -116,9 +116,6 @@ p{margin:0}
 .nota{font-size:13px;color:var(--muted);margin-top:12px}
 
 /* cómo llegar */
-.pasos[hidden],#mapa [hidden]{display:none}
-.modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.modos .chip{width:100%}
 .mapa-caja{border:2px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--grass)}
 .mapa-caja svg{display:block;width:100%;height:auto}
 .ruta-base{fill:none;stroke:var(--ink);stroke-opacity:.15;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 10}

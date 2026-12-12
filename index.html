@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="estilo.css?v=4">
+<link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
 
@@ -78,10 +78,6 @@
       <p class="ruta-info" id="ruta-info" hidden></p>
     </div>
     <div class="sec-h" style="margin-top:22px"><h2 style="font-size:22px">Ya en el conjunto</h2><button class="btn small ghost" type="button" id="repetir">Ver de nuevo</button></div>
-    <div class="modos" role="group" aria-label="Cómo vienes">
-      <button class="chip" type="button" data-modo="pie" aria-pressed="true"><b>A pie</b><small>Por el pasaje</small></button>
-      <button class="chip" type="button" data-modo="carro" aria-pressed="false"><b>En moto o carro</b><small>Por la portería</small></button>
-    </div>
     <div class="mapa-caja">
       <svg id="mapa" viewBox="0 0 360 420" role="img" aria-label="Mapa dibujado del conjunto Manantiales del Sevilla con la ruta hasta Mr. Braids">
         <defs><pattern id="poste" width="7" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="7" height="3" fill="#E0322B"/><rect y="3" width="7" height="3" fill="#FBFAF6"/><rect y="6" width="7" height="3" fill="#2F55E4"/></pattern></defs>
@@ -89,45 +85,33 @@
         <rect x="0" y="38" width="360" height="48" fill="#141A33"/>
         <text x="180" y="67" text-anchor="middle" font-family="Figtree, sans-serif" font-size="13" font-weight="800" fill="#FBFAF6" letter-spacing="2">CARRERA 12</text>
         <text x="40" y="28" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="#141A33">Portería</text>
-        <text x="290" y="28" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="#141A33">Pasaje a pie</text>
         <rect x="28" y="86" width="24" height="310" fill="#B9BDC9"/>
         <rect x="28" y="372" width="314" height="24" fill="#B9BDC9"/>
         <rect x="318" y="236" width="24" height="160" fill="#B9BDC9"/>
         <rect x="24" y="86" width="32" height="8" fill="#141A33"/>
-        <rect x="278" y="86" width="24" height="100" fill="#C9A878"/>
-        <rect x="275" y="96" width="4" height="88" fill="#F2C14E" stroke="#141A33" stroke-width="1"/>
-        <rect x="301" y="96" width="4" height="88" fill="#A7ADB8" stroke="#141A33" stroke-width="1"/>
         <rect x="78" y="100" width="25" height="84" fill="#C8664A" stroke="#141A33" stroke-width="1.5"/><rect x="86" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="86" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="103" y="100" width="25" height="84" fill="#F2C14E" stroke="#141A33" stroke-width="1.5"/><rect x="111" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="111" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><g><rect x="128" y="100" width="25" height="84" fill="#FBFAF6" stroke="#141A33" stroke-width="1.5"/><path d="M128 124l25-20M128 140l25-20M128 156l25-20M128 172l25-20" stroke="#8FA889" stroke-width="4"/><rect x="137" y="150" width="7" height="22" rx="3" fill="url(#poste)" stroke="#141A33" stroke-width="1.2"/></g><rect x="153" y="100" width="25" height="84" fill="#D98A6A" stroke="#141A33" stroke-width="1.5"/><rect x="161" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="161" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="178" y="100" width="25" height="84" fill="#F2C14E" stroke="#141A33" stroke-width="1.5"/><rect x="186" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="186" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="203" y="100" width="25" height="84" fill="#C8664A" stroke="#141A33" stroke-width="1.5"/><rect x="211" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="211" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="228" y="100" width="25" height="84" fill="#D98A6A" stroke="#141A33" stroke-width="1.5"/><rect x="236" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="236" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="253" y="100" width="25" height="84" fill="#F2C14E" stroke="#141A33" stroke-width="1.5"/><rect x="261" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="261" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="302" y="100" width="25" height="84" fill="#C8664A" stroke="#141A33" stroke-width="1.5"/><rect x="310" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="310" y="150" width="9" height="14" fill="#141A33" opacity=".35"/><rect x="327" y="100" width="25" height="84" fill="#F2C14E" stroke="#141A33" stroke-width="1.5"/><rect x="335" y="116" width="9" height="9" fill="#141A33" opacity=".35"/><rect x="335" y="150" width="9" height="14" fill="#141A33" opacity=".35"/>
         <rect x="78" y="184" width="274" height="14" fill="#E4E1D8"/>
         <line x1="78" y1="198" x2="352" y2="198" stroke="#E0322B" stroke-width="3" stroke-dasharray="10 8"/>
         <rect x="110" y="199" width="242" height="38" fill="#B9BDC9"/>
         <text x="236" y="233" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="800" fill="#4C5470">Calle 75 · calle de las casas</text>
         <rect x="140" y="238" width="178" height="10" fill="#E4E1D8"/>
-        <circle cx="304" cy="190" r="5" fill="#E0322B" stroke="#141A33" stroke-width="1.5"/>
         <rect x="64" y="252" width="74" height="110" rx="10" fill="#B8D6AE"/>
         <circle cx="84" cy="270" r="12" fill="#8CBF7E" stroke="#141A33" stroke-width="1.2"/><circle cx="116" cy="292" r="10" fill="#8CBF7E" stroke="#141A33" stroke-width="1.2"/><circle cx="90" cy="318" r="13" fill="#8CBF7E" stroke="#141A33" stroke-width="1.2"/><circle cx="122" cy="340" r="9" fill="#8CBF7E" stroke="#141A33" stroke-width="1.2"/><circle cx="306" cy="404" r="8" fill="#8CBF7E" stroke="#141A33" stroke-width="1.2"/>
         <text x="101" y="366" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="#4C5470">Parque</text>
         <rect x="150" y="256" width="156" height="46" rx="4" fill="#E8C27A" stroke="#141A33" stroke-width="2"/><rect x="160" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="160" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="160" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="176" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="176" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="176" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="192" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="192" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="192" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="208" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="208" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="208" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="224" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="224" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="224" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="240" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="240" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="240" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="256" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="256" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="256" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="272" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="272" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="272" y="289" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="288" y="265" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="288" y="277" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="288" y="289" width="6" height="5" fill="#141A33" opacity=".3"/>
         <rect x="150" y="312" width="156" height="46" rx="4" fill="#E8C27A" stroke="#141A33" stroke-width="2"/><rect x="160" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="160" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="160" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="176" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="176" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="176" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="192" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="192" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="192" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="208" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="208" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="208" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="224" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="224" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="224" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="240" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="240" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="240" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="256" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="256" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="256" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="272" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="272" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="272" y="345" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="288" y="321" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="288" y="333" width="6" height="5" fill="#141A33" opacity=".3"/><rect x="288" y="345" width="6" height="5" fill="#141A33" opacity=".3"/>
         <text x="228" y="370" text-anchor="middle" font-family="Figtree, sans-serif" font-size="11" font-weight="700" fill="#4C5470">Edificios amarillos</text>
-        <path class="ruta-base" id="base-pie" d="M290 62 L290 180 Q290 192 278 192 L141 192"/>
-        <path class="ruta-base" id="base-carro" d="M40 62 L40 372 Q40 384 52 384 L318 384 Q330 384 330 372 L330 230 Q330 218 318 218 L141 218" hidden/>
-        <path class="ruta" id="ruta" d="M290 62 L290 180 Q290 192 278 192 L141 192"/>
+        <path class="ruta-base" d="M40 62 L40 372 Q40 384 52 384 L318 384 Q330 384 330 372 L330 230 Q330 218 318 218 L141 218"/>
+        <path class="ruta" id="ruta" d="M40 62 L40 372 Q40 384 52 384 L318 384 Q330 384 330 372 L330 230 Q330 218 318 218 L141 218"/>
         <circle class="pulso" cx="140" cy="160" r="12" fill="#E0322B"/>
         <g class="pin" id="pin"><path d="M140 150c-12-14-20-24-20-34a20 20 0 0 1 40 0c0 10-8 20-20 34z" fill="#E0322B" stroke="#141A33" stroke-width="2.5"/><circle cx="140" cy="115" r="7" fill="#FBFAF6"/></g>
         <rect x="162" y="128" width="104" height="26" rx="13" fill="#141A33"/>
         <text x="214" y="146" text-anchor="middle" font-family="Figtree, sans-serif" font-size="12" font-weight="800" fill="#FBFAF6">Mr. Braids</text>
-        <circle id="yo" cx="290" cy="62" r="9" fill="#2F55E4" stroke="#FBFAF6" stroke-width="3"/>
+        <circle id="yo" cx="40" cy="62" r="9" fill="#2F55E4" stroke="#FBFAF6" stroke-width="3"/>
       </svg>
     </div>
     <p class="nota">Dibujo de guía, no está a escala.</p>
-    <ol class="pasos" data-modo="pie" data-marcas="0,0.18,0.5,0.97" data-ruta="M290 62 L290 180 Q290 192 278 192 L141 192">
-      <li class="paso on"><span class="n" aria-hidden="true">1</span><div><b>Llega a la Carrera 12</b><span>Frente al conjunto Manantiales del Sevilla, Soledad.</span></div></li>
-      <li class="paso"><span class="n" aria-hidden="true">2</span><div><b>Métete por el pasaje</b><span>Es la trocha de tierra entre la pared amarilla y la cerca de zinc.</span></div></li>
-      <li class="paso"><span class="n" aria-hidden="true">3</span><div><b>Sales al hidrante rojo</b><span>Sigue por el andén de bordillo rojo y blanco, con los edificios amarillos al frente.</span></div></li>
-      <li class="paso"><span class="n" aria-hidden="true">4</span><div><b>Llegaste</b><span>La casa blanca con rayas verdes y el poste de barbería.</span></div></li>
-    </ol>
-    <ol class="pasos" data-modo="carro" data-marcas="0,0.1,0.45,0.97" data-ruta="M40 62 L40 372 Q40 384 52 384 L318 384 Q330 384 330 372 L330 230 Q330 218 318 218 L141 218" hidden>
+    <ol class="pasos" id="pasos">
       <li class="paso on"><span class="n" aria-hidden="true">1</span><div><b>Llega a la portería</b><span>Por la Carrera 12, en el conjunto Manantiales del Sevilla.</span></div></li>
       <li class="paso"><span class="n" aria-hidden="true">2</span><div><b>Entra y sigue la vía interna</b><span>Dile al portero que vas a Mr. Braids.</span></div></li>
       <li class="paso"><span class="n" aria-hidden="true">3</span><div><b>Rodea los edificios amarillos</b><span>Y cruza hacia la calle de las casas.</span></div></li>
@@ -156,8 +140,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="config.js?v=4"></script>
-<script src="comun.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="comun.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
