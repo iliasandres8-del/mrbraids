@@ -21,7 +21,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:
 .wrap{max-width:560px;margin:0 auto}
 h1,h2,h3{margin:0;text-wrap:balance}
 p{margin:0}
-.vista{animation:entra .4s cubic-bezier(.2,.8,.2,1) both}
+.vista{animation:entra .4s cubic-bezier(.2,.8,.2,1) backwards}
 @keyframes entra{from{opacity:0;transform:translateY(12px)}}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-family:var(--body);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;transition:transform .15s ease}
