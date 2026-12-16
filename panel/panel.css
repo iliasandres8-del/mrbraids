@@ -161,7 +161,7 @@ p{margin:0}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* app real: hojas (ventanas de abajo), formularios y estados */
-.hoja{border:none;border-top:3px solid var(--ink);border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:90vh;padding:20px 16px calc(24px + env(safe-area-inset-bottom, 0px));background:var(--paper);color:var(--ink);overflow-y:auto}
+.hoja{border:2px solid var(--ink);border-bottom:none;border-radius:24px 24px 0 0;margin:auto auto 0;width:100%;max-width:560px;max-height:90vh;padding:20px 16px calc(24px + env(safe-area-inset-bottom, 0px));background:var(--paper);color:var(--ink);overflow-y:auto}
 .hoja::backdrop{background:rgba(20,26,51,.45)}
 .hoja[open]{animation:hojaSube .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes hojaSube{from{transform:translateY(40px);opacity:0}}

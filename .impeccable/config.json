@@ -11,6 +11,33 @@
         ],
         "createdAt": "2026-12-05T22:05:15.647Z",
         "reason": "user confirmed: Andrés eligió la versión animada (con la cinta de servicios) sobre la seria"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T09:01:32.862Z",
+        "reason": "Claude: franja roja a todo el ancho con trazo de tinta inferior (estilo afiche del sitio), no es tarjeta con borde lateral"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-16T09:01:33.340Z",
+        "reason": "Claude: .cab-res tiene padding 22px y .wrap 16px laterales; .mapa-caja es un marco de imagen SVG que llena el borde a propósito"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "panel/index.html"
+        ],
+        "createdAt": "2026-12-16T09:01:33.832Z",
+        "reason": "Claude: .cab es franja a todo el ancho con .wrap de 16px laterales y padding vertical 16-18px"
       }
     ]
   }
