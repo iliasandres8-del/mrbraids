@@ -1,9 +1,18 @@
 {
+  "id": "/",
   "name": "Mr. Braids",
   "short_name": "Mr. Braids",
-  "start_url": "./#inicio",
+  "description": "Reserva tu cita en Mr. Braids, barbería en Soledad.",
+  "lang": "es-CO",
+  "start_url": "./#reservar",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FBFAF6",
   "theme_color": "#E0322B",
-  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }

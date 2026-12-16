@@ -1,9 +1,18 @@
 {
+  "id": "/panel/",
   "name": "Panel Mr. Braids",
-  "short_name": "Mr. Braids Panel",
+  "short_name": "Panel MB",
+  "description": "Agenda, clientes y caja de Mr. Braids.",
+  "lang": "es-CO",
   "start_url": "./#agenda",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#FBFAF6",
   "theme_color": "#E0322B",
-  "icons": [{ "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }]
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icono.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
 }
