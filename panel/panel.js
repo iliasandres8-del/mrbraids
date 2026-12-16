@@ -25,24 +25,72 @@
   }
 
   // ---------- entrar ----------
+  function msgEntrar(texto, bien) {
+    var m = document.getElementById("entrar-msg");
+    m.hidden = false; m.className = "msg " + (bien ? "bien" : "mal"); m.textContent = texto;
+  }
   document.getElementById("f-entrar").addEventListener("submit", async function (e) {
     e.preventDefault();
-    var correo = document.getElementById("u").value.trim();
-    var m = document.getElementById("entrar-msg");
-    var b = this.querySelector("button");
-    b.disabled = true; b.textContent = "Enviando…";
-    var r = await sb.auth.signInWithOtp({ email: correo, options: { emailRedirectTo: location.origin + location.pathname } });
-    b.disabled = false; b.textContent = "Enviarme el enlace";
-    m.hidden = false;
-    if (r.error) { m.className = "msg mal"; m.textContent = "No se pudo enviar: " + r.error.message; return; }
-    m.className = "msg bien";
-    m.textContent = "Listo. Abre el correo que te llegó a " + correo + " y toca el enlace. Ábrelo en este mismo celular.";
+    var b = this.querySelector("button[type=submit]");
+    b.disabled = true; b.textContent = "Entrando…";
+    var r = await sb.auth.signInWithPassword({ email: document.getElementById("u").value.trim(), password: document.getElementById("p").value });
+    b.disabled = false; b.textContent = "Entrar";
+    if (r.error) {
+      msgEntrar(/invalid/i.test(r.error.message)
+        ? "Correo o contraseña incorrectos. Si es tu primera vez, toca \"Primera vez u olvidé la contraseña\"."
+        : "No se pudo entrar: " + r.error.message);
+      return;
+    }
+    document.getElementById("p").value = "";
+    // onAuthStateChange("SIGNED_IN") arranca el panel.
   });
-  document.getElementById("b-salir").addEventListener("click", async function () { await sb.auth.signOut(); location.hash = ""; arrancar(); });
+  // Primera vez u olvido: llega un enlace al correo; al abrirlo se crea la contraseña.
+  document.getElementById("b-primera").addEventListener("click", async function () {
+    var u = document.getElementById("u");
+    var correo = u.value.trim();
+    if (!u.checkValidity() || !correo) { u.focus(); msgEntrar("Escribe primero tu correo."); return; }
+    var b = this;
+    b.disabled = true; b.textContent = "Enviando…";
+    var r = await sb.auth.signInWithOtp({ email: correo, options: { emailRedirectTo: location.origin + location.pathname + "?clave=1" } });
+    b.disabled = false; b.textContent = "Primera vez u olvidé la contraseña";
+    if (r.error) { msgEntrar("No se pudo enviar: " + r.error.message); return; }
+    msgEntrar("Te llegó un enlace a " + correo + ". Ábrelo en este celular y ahí creas tu contraseña.", true);
+  });
+  function pedirClave() {
+    ver("entrar");
+    document.getElementById("f-entrar").hidden = true;
+    document.getElementById("f-clave").hidden = false;
+    document.getElementById("c1").focus();
+  }
+  document.getElementById("f-clave").addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var a = document.getElementById("c1").value, z = document.getElementById("c2").value;
+    var m = document.getElementById("clave-msg");
+    m.hidden = false; m.className = "msg mal";
+    if (a.length < 8) { m.textContent = "Mínimo 8 caracteres."; return; }
+    if (a !== z) { m.textContent = "Las dos contraseñas no son iguales."; return; }
+    var r = await sb.auth.updateUser({ password: a });
+    if (r.error) { m.textContent = "No se pudo guardar: " + r.error.message; return; }
+    document.getElementById("c1").value = ""; document.getElementById("c2").value = "";
+    history.replaceState(null, "", location.pathname + "#agenda");
+    document.getElementById("f-clave").hidden = true;
+    document.getElementById("f-entrar").hidden = false;
+    m.hidden = true;
+    arrancar();
+  });
+  document.getElementById("b-cambiar-clave").addEventListener("click", function () {
+    history.replaceState(null, "", location.pathname + "?clave=1");
+    pedirClave();
+  });
+  document.getElementById("b-salir").addEventListener("click", async function () { await sb.auth.signOut(); location.hash = ""; st.listo = false; arrancar(); });
 
   async function arrancar() {
     var s = (await sb.auth.getSession()).data.session;
     if (!s) return ver("entrar");
+    if (/[?&]clave=1/.test(location.search)) {
+      var a0 = await sb.rpc("mb_es_admin");
+      if (a0.data) return pedirClave();
+    }
     var adm = await sb.rpc("mb_es_admin");
     if (!adm.data) {
       ver("entrar");
@@ -156,7 +204,7 @@
         if (c.estado === "confirmada") {
           acc.appendChild(boton("Atendido · cobrar", "btn small verde", function () { estado(c, "atendida"); }));
           acc.appendChild(boton("No vino", "btn small ghost", function () { estado(c, "no_vino"); }));
-          acc.appendChild(boton("Cancelar", "btn small ghost", function () { if (confirm("¿Cancelar la cita de " + (k.nombre || "este cliente") + "? La hora queda libre.")) estado(c, "cancelada"); }));
+          acc.appendChild(boton("Cancelar", "btn small ghost", function () { if (confirm("¿Cancelar la cita de " + (k.nombre || "este cliente") + "? Se borra y la hora queda libre.")) borrarCita(c); }));
         } else {
           acc.appendChild(boton("Deshacer", "btn small ghost", function () { estado(c, "confirmada"); }));
         }
@@ -175,6 +223,11 @@
   }
   function boton(txt, cls, fn) { var b = el("button", cls, txt); b.type = "button"; b.addEventListener("click", fn); return b; }
   function corto(v) { return v >= 1000 ? "$" + Math.round(v / 1000) + "k" : plata(v); }
+  async function borrarCita(c) {
+    var r = await sb.from("mb_citas").delete().eq("id", c.id);
+    if (r.error) { alert("No se pudo cancelar: " + r.error.message); return; }
+    cargarAgenda(); cargarClientes();
+  }
   async function estado(c, nuevo) {
     var r = await sb.from("mb_citas").update({ estado: nuevo }).eq("id", c.id);
     if (r.error) { alert("No se pudo cambiar: " + r.error.message); return; }

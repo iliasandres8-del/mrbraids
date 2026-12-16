@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="panel.css?v=7">
+<link rel="stylesheet" href="panel.css?v=8">
 </head>
 <body>
 
@@ -21,11 +21,20 @@
       <h1>MR.<br><span>BRAIDS</span></h1>
       <div class="poste" aria-hidden="true" style="width:40px;height:120px;border-radius:20px"><div class="tapa"></div><div class="giro"></div><div class="tapa"></div></div>
     </div>
-    <p style="font-size:17px">Panel privado del barbero. Escribe tu correo y te llega un enlace para entrar, sin contraseña.</p>
+    <p style="font-size:17px">Panel privado del barbero. Solo entran los correos autorizados.</p>
     <form id="f-entrar" style="display:grid;gap:14px">
-      <div class="campo"><label for="u">Correo</label><input id="u" type="email" autocomplete="email" required placeholder="tucorreo@gmail.com"></div>
-      <button class="btn rojo" type="submit" style="min-height:56px;font-size:17px">Enviarme el enlace</button>
+      <div class="campo"><label for="u">Correo</label><input id="u" type="email" autocomplete="username" required placeholder="tucorreo@gmail.com"></div>
+      <div class="campo"><label for="p">Contraseña</label><input id="p" type="password" autocomplete="current-password" required></div>
+      <button class="btn rojo" type="submit" style="min-height:56px;font-size:17px">Entrar</button>
+      <button class="btn ghost" type="button" id="b-primera">Primera vez u olvidé la contraseña</button>
       <p class="msg" id="entrar-msg" hidden></p>
+    </form>
+    <form id="f-clave" style="display:grid;gap:14px" hidden>
+      <p style="font-size:17px;font-weight:700">Crea tu contraseña para entrar de ahora en adelante.</p>
+      <div class="campo"><label for="c1">Contraseña nueva</label><input id="c1" type="password" autocomplete="new-password" minlength="8" required></div>
+      <div class="campo"><label for="c2">Repítela</label><input id="c2" type="password" autocomplete="new-password" minlength="8" required></div>
+      <button class="btn rojo" type="submit" style="min-height:56px;font-size:17px">Guardar contraseña</button>
+      <p class="msg" id="clave-msg" hidden></p>
     </form>
   </div>
 </div>
@@ -94,6 +103,7 @@
     <div class="tit"><h2>Cuenta</h2></div>
     <div style="display:grid;gap:8px">
       <a class="btn ghost" href="../" target="_blank" rel="noopener">Ver la página de clientes</a>
+      <button class="btn ghost" type="button" id="b-cambiar-clave">Cambiar contraseña</button>
       <button class="btn ghost" type="button" id="b-salir">Cerrar sesión</button>
     </div>
   </div>
@@ -111,8 +121,8 @@
 <dialog class="hoja" id="hoja" aria-labelledby="hoja-t"><h3 id="hoja-t"></h3><div id="hoja-c"></div></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
-<script src="../config.js?v=7"></script>
-<script src="../comun.js?v=7"></script>
-<script src="panel.js?v=7"></script>
+<script src="../config.js?v=8"></script>
+<script src="../comun.js?v=8"></script>
+<script src="panel.js?v=8"></script>
 </body>
 </html>
