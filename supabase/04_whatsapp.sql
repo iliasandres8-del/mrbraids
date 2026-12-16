@@ -12,7 +12,7 @@ insert into mb_config (clave, valor) values ('whatsapp', '{
   "prueba_cel": "",
   "phone_id": "",
   "idioma": "es",
-  "link_reservas": "https://iliasandres8-del.github.io/mrbraids/",
+  "link_reservas": "https://mrbraids.pages.dev/",
   "link_resena": "",
   "hora_desde": 9,
   "hora_hasta": 19,
