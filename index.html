@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="estilo.css?v=5">
+<link rel="stylesheet" href="estilo.css?v=6">
 </head>
 <body>
 
@@ -52,7 +52,8 @@
     <form class="form" id="form" novalidate>
       <div><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" required maxlength="60" placeholder="Ej: Carlos"></div>
       <div><label for="cel">Tu celular</label><input id="cel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="300 000 0000"></div>
-      <label class="check" for="ok-wa"><input id="ok-wa" type="checkbox" checked>Acepto que Mr. Braids guarde mis datos y me escriba por WhatsApp para recordarme la cita y avisarme de promociones.</label>
+      <label class="check" for="ok-wa"><input id="ok-wa" type="checkbox">Quiero que Mr. Braids me escriba por WhatsApp para recordarme la cita y avisarme de promociones. Puedo pedir que no me escriban más cuando quiera.</label>
+      <p class="nota" style="margin-top:0">Usamos tu nombre y celular solo para agendar tus citas, y no se los pasamos a nadie. Si quieres consultarlos, corregirlos o borrarlos, escríbele a Mr. Braids por WhatsApp.</p>
       <p class="error" id="error" role="alert" hidden></p>
       <div class="resumen">
         <div class="txt"><b id="r-serv">Escoge un servicio</b><span id="r-det">Escoge la hora</span></div>
@@ -141,8 +142,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="config.js?v=5"></script>
-<script src="comun.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="config.js?v=6"></script>
+<script src="comun.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
