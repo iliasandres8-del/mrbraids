@@ -190,7 +190,7 @@ p{margin:0}
 /* tu cita (cancelar / cambiar) */
 .mi-cita{margin-top:18px;padding:14px 16px;border:3px solid var(--ink);border-radius:20px;background:var(--sun);box-shadow:0 5px 0 var(--ink)}
 .mi-cita small{display:block;font-weight:800;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
-.mi-cita b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;margin-top:2px}
+.mi-cita b{display:block;font-family:var(--display);font-weight:400;font-size:18px;line-height:1.1;margin-top:2px}
 .mi-cita span{display:block;font-size:15px}
 .mi-cita .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .mi-cita .acc .btn{background:var(--paper);color:var(--ink)}

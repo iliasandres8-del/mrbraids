@@ -227,7 +227,7 @@
           var x = await sb.rpc("mb_cancelar_cita", { p_token: c.token });
           if (x.error) { msg.textContent = x.error.message; bx.disabled = false; bx.textContent = "Sí, cancelar"; return; }
           quitarToken(c.token);
-          d.innerHTML = "<small>Cita cancelada</small><span>Listo, cancelamos tu cita del " + esc(fechaDe(c)) + ". Cuando quieras, reservas otra.</span>";
+          d.innerHTML = "<small>Cita cancelada</small><span>Listo, cancelamos tu cita del " + esc(fechaDe(c)) + " Cuando quieras, reservas otra.</span>";
           await cargarOcupado(); pintarHoras(); pintarTabla();
         });
         acc.appendChild(bc); acc.appendChild(bx);
