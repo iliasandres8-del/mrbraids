@@ -186,3 +186,27 @@ p{margin:0}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* tu cita (cancelar / cambiar) */
+.mi-cita{margin-top:18px;padding:14px 16px;border:3px solid var(--ink);border-radius:20px;background:var(--sun);box-shadow:0 5px 0 var(--ink)}
+.mi-cita small{display:block;font-weight:800;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+.mi-cita b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.1;margin-top:2px}
+.mi-cita span{display:block;font-size:15px}
+.mi-cita .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.mi-cita .acc .btn{background:var(--paper);color:var(--ink)}
+.mi-cita .acc .btn.rojo{background:var(--red);color:var(--paper)}
+.mi-cita .msg{margin-top:8px;font-size:14px;font-weight:600}
+.moviendo{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 12px;padding:12px 14px;margin-bottom:14px;border:2px solid var(--ink);border-radius:16px;background:var(--sun)}
+.moviendo span{font-size:14px;grid-column:1}
+.moviendo .btn{grid-column:2;grid-row:1 / span 2}
+/* lista de espera */
+.espera{margin-top:12px;padding:14px;border:2px dashed var(--ink);border-radius:16px;display:grid;gap:10px}
+.espera p{font-size:15px}
+.espera input{width:100%;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:14px;font:inherit;background:var(--paper)}
+.espera .ok-esp{font-weight:700;color:#1F7A45}
+/* instalar */
+.instalar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 12px;margin-top:16px;padding:12px 14px;border:2px solid var(--ink);border-radius:18px;background:var(--mist)}
+.instalar b{display:block;font-size:16px}
+.instalar span{font-size:14px;color:var(--muted)}
+.instalar .mini{grid-column:1 / -1;font-size:14px}
+[hidden]{display:none!important}

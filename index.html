@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="estilo.css?v=11">
+<link rel="stylesheet" href="estilo.css?v=12">
 </head>
 <body>
 
@@ -35,6 +35,12 @@
       <span class="flecha" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#141A33" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
     <div class="datos"><span><b>5.0</b> en reseñas</span><span>Corte desde <b id="desde">$20.000</b></span></div>
+    <div id="mis-citas"></div>
+    <div class="instalar" id="instalar" hidden>
+      <div><b>Tenla en tu celular</b><span>Reserva con un toque, como una app</span></div>
+      <button class="btn small" type="button" id="b-instalar">Instalar</button>
+      <p class="mini" id="instalar-como" hidden></p>
+    </div>
   </div>
   <div class="cinta" aria-hidden="true"><div class="pista" id="pista"></div></div>
   <div class="wrap">
@@ -47,6 +53,7 @@
 <div class="vista" id="v-reservar" hidden>
   <div class="cab-res"><div class="wrap"><h1>RESERVA TU CITA</h1><p>En un minuto. Pagas en la barbería.</p></div></div>
   <div class="wrap">
+    <div class="moviendo" id="moviendo" hidden><b id="moviendo-t">Cambiando tu cita</b><span>Escoge el nuevo día y la nueva hora.</span><button class="btn small ghost" type="button" id="b-no-mover">No cambiar</button></div>
     <div id="reservas-cerradas" class="cerrado" hidden>Las reservas en línea están cerradas por ahora. Escríbele al barbero por WhatsApp.</div>
     <div class="pasito"><i>1</i>¿Qué te haces?</div>
     <div class="chips" id="chips" role="group" aria-label="Escoge el servicio"></div>
@@ -56,10 +63,10 @@
     <div id="zona-horas"></div>
     <div class="pasito"><i>4</i>Tus datos</div>
     <form class="form" id="form" novalidate>
-      <div><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" required maxlength="60" placeholder="Ej: Carlos"></div>
-      <div><label for="cel">Tu celular</label><input id="cel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="300 000 0000"></div>
-      <label class="check" for="ok-wa"><input id="ok-wa" type="checkbox">Quiero que Mr. Braids me escriba por WhatsApp para recordarme la cita y avisarme de promociones. Puedo pedir que no me escriban más cuando quiera.</label>
-      <p class="nota" style="margin-top:0">Usamos tu nombre y celular solo para agendar tus citas, y no se los pasamos a nadie. Si quieres consultarlos, corregirlos o borrarlos, escríbele a Mr. Braids por WhatsApp.</p>
+      <div class="dato-cli"><label for="nombre">Tu nombre</label><input id="nombre" type="text" autocomplete="name" required maxlength="60" placeholder="Ej: Carlos"></div>
+      <div class="dato-cli"><label for="cel">Tu celular</label><input id="cel" type="tel" inputmode="tel" autocomplete="tel" required placeholder="300 000 0000"></div>
+      <label class="check dato-cli" for="ok-wa"><input id="ok-wa" type="checkbox">Quiero que Mr. Braids me escriba por WhatsApp para recordarme la cita y avisarme de promociones. Puedo pedir que no me escriban más cuando quiera.</label>
+      <p class="nota dato-cli" style="margin-top:0">Usamos tu nombre y celular solo para agendar tus citas, y no se los pasamos a nadie. Si quieres consultarlos, corregirlos o borrarlos, escríbele a Mr. Braids por WhatsApp.</p>
       <p class="error" id="error" role="alert" hidden></p>
       <div class="resumen">
         <div class="txt"><b id="r-serv">Escoge un servicio</b><span id="r-det">Escoge la hora</span></div>
@@ -148,8 +155,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="config.js?v=11"></script>
-<script src="comun.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="comun.js?v=12"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

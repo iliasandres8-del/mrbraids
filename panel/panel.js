@@ -148,10 +148,12 @@
   async function cargarAgenda() {
     var f = U.iso(st.dia);
     var r = await Promise.all([
-      sb.from("mb_citas").select("id,fecha,inicio,fin,precio,estado,origen,servicio_nombre,cliente_id,mb_clientes(nombre,celular)").eq("fecha", f).order("inicio"),
-      sb.from("mb_bloqueos").select("*").eq("fecha", f).order("inicio")
+      sb.from("mb_citas").select("id,fecha,inicio,fin,precio,estado,origen,cancelada_por,servicio_nombre,cliente_id,mb_clientes(nombre,celular)").eq("fecha", f).order("inicio"),
+      sb.from("mb_bloqueos").select("*").eq("fecha", f).order("inicio"),
+      sb.from("mb_espera").select("*").eq("fecha", f).eq("estado", "esperando").order("creado")
     ]);
     pintarAgenda(r[0].data || [], r[1].data || []);
+    pintarEsperaDia(r[2].data || []);
   }
 
   function pintarAgenda(citas, bloqueos) {
@@ -198,7 +200,7 @@
         var ini = U.aMin(c.inicio), fin = U.aMin(c.fin);
         var esAhora = esHoy && c.estado === "confirmada" && !marcoAhora && ahora >= ini - 15 && ahora < fin + 20;
         if (esAhora) marcoAhora = true;
-        var est = { atendida: ["e-hecha", "Atendido"], confirmada: [esAhora ? "e-prox" : "e-prox", esAhora ? "Ahora" : "Confirmada"], no_vino: ["e-novino", "No vino"], cancelada: ["e-cancel", "Cancelada"] }[c.estado];
+        var est = { atendida: ["e-hecha", "Atendido"], confirmada: [esAhora ? "e-prox" : "e-prox", esAhora ? "Ahora" : "Confirmada"], no_vino: ["e-novino", "No vino"], cancelada: ["e-cancel", c.cancelada_por === "cliente" ? "La canceló" : c.cancelada_por === "cambio" ? "Cambió de hora" : "Cancelada"] }[c.estado];
         if (c.estado === "atendida") fila.classList.add("hecha");
         if (c.estado === "cancelada") fila.classList.add("cancelada");
         if (esAhora) fila.classList.add("ahora");
@@ -503,8 +505,43 @@
       g.appendChild(b);
     });
   }
-  grid("g-negocio", [["Servicios y precios", "serv", hojaServicios], ["Horario", "hor", hojaHorario], ["Descansos", "desc", hojaDescansos]]);
-  grid("g-pronto", [["Productos", "prod"], ["Facturas", "fac"], ["Promociones", "promo"], ["Fotos de trabajos", "foto"], ["Reseñas de Google", "resena"], ["Lista de espera", "espera"]]);
+  grid("g-negocio", [["Servicios y precios", "serv", hojaServicios], ["Horario", "hor", hojaHorario], ["Descansos", "desc", hojaDescansos], ["Lista de espera", "espera", hojaEspera]]);
+  grid("g-pronto", [["Productos", "prod"], ["Facturas", "fac"], ["Promociones", "promo"], ["Fotos de trabajos", "foto"], ["Reseñas de Google", "resena"]]);
+
+  // ---------- lista de espera ----------
+  function msgEspera(e) {
+    var f = U.deIso(e.fecha);
+    return "Hola " + e.nombre.split(" ")[0] + ", te escribo de Mr. Braids. Se liberó un cupo el " + U.DL[f.getDay()].toLowerCase() + " " + f.getDate() + ". ¿Te lo separo? Dime a qué hora te sirve.";
+  }
+  function filaEspera(e, alQuitar) {
+    var f = U.deIso(e.fecha), sv = servPorId(e.servicio_id);
+    var d = el("div", "card", "<div class='fila'><b>" + esc(e.nombre) + "</b><span class='estado " + (e.estado === "avisado" ? "e-hecha'>Avisado" : "e-prox'>Esperando") + "</span></div><span class='serv'>" + U.DL[f.getDay()] + " " + f.getDate() + (sv ? " · " + esc(sv.nombre) : "") + " · " + esc(e.celular) + "</span>");
+    var acc = el("div", "acciones");
+    var w = el("a", "btn small verde", "Escribirle"); w.href = U.waLink("57" + e.celular, msgEspera(e)); w.target = "_blank"; w.rel = "noopener";
+    w.addEventListener("click", function () { sb.from("mb_espera").update({ estado: "avisado" }).eq("id", e.id).then(function () {}); });
+    var q = el("button", "btn small ghost", "Quitar"); q.type = "button";
+    q.addEventListener("click", async function () { q.disabled = true; var r = await sb.from("mb_espera").delete().eq("id", e.id); if (r.error) { q.disabled = false; return alert("No se pudo quitar: " + r.error.message); } d.remove(); if (alQuitar) alQuitar(); });
+    acc.appendChild(w); acc.appendChild(q); d.appendChild(acc);
+    return d;
+  }
+  function pintarEsperaDia(lista) {
+    var caja = document.getElementById("citas");
+    if (!lista.length) return;
+    var b = el("div", "espera-dia", "<b>" + (lista.length === 1 ? "1 persona" : lista.length + " personas") + " en lista de espera este día</b><span>Si se libera una hora, escríbeles.</span>");
+    lista.forEach(function (e) { b.appendChild(filaEspera(e)); });
+    caja.insertBefore(b, caja.firstChild);
+  }
+  async function hojaEspera() {
+    var c = abrirHoja("Lista de espera", "<p class='mini' style='margin-bottom:10px'>Gente que quería un día lleno. Si alguien cancela, escríbeles con un toque.</p><div id='esp' style='display:grid;gap:10px'><p class='vacio'>Cargando…</p></div><div class='botones'><button class='btn rojo' type='button' id='esp-ok'>Listo</button></div>");
+    c.querySelector("#esp-ok").addEventListener("click", cerrarHoja);
+    var r = await sb.from("mb_espera").select("*").gte("fecha", U.iso(HOY)).order("fecha").order("creado");
+    var cont = c.querySelector("#esp");
+    cont.innerHTML = "";
+    var lista = r.data || [];
+    function vacio() { if (!cont.children.length) cont.innerHTML = "<p class='vacio'>Nadie en lista de espera.</p>"; }
+    lista.forEach(function (e) { cont.appendChild(filaEspera(e, vacio)); });
+    vacio();
+  }
 
   function pintarMas() {
     var res = st.config.reservas || {};
