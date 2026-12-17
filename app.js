@@ -271,7 +271,7 @@
     dejarDeMover();
     var h = document.getElementById("hecho");
     h.innerHTML = "";
-    h.appendChild(el("div", "ok", "<h3>¡Cita cambiada!</h3><p>Ahora es el " + U.DL[f.getDay()].toLowerCase() + " " + f.getDate() + " de " + U.MESL[f.getMonth()] + " a las " + U.hhmm(hora) + ". Ya le avisamos al barbero.</p><div class='acciones'><a class='btn small' href='#inicio'>Listo</a></div>"));
+    h.appendChild(el("div", "ok", "<h3>¡Cita cambiada!</h3><p>Ahora es el " + U.DL[f.getDay()].toLowerCase() + " " + f.getDate() + " de " + U.MESL[f.getMonth()] + " a las " + U.hhmm(hora) + " Ya le avisamos al barbero.</p><div class='acciones'><a class='btn small' href='#inicio'>Listo</a></div>"));
     document.getElementById("form").hidden = true;
     h.scrollIntoView({ behavior: "smooth", block: "center" });
     await cargarOcupado(); st.hora = null; pintarHoras(); pintarTabla(); pintarMisCitas();
