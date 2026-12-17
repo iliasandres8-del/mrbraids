@@ -100,8 +100,11 @@
       await sb.auth.signOut();
       return;
     }
+    var qd = /[?&]dia=(\d{4})-(\d{2})-(\d{2})/.exec(location.search);
+    if (qd) { st.dia = new Date(+qd[1], qd[2] - 1, +qd[3]); history.replaceState(null, "", location.pathname + location.hash); }
     await cargarBase();
     st.listo = true;
+    prepararPush();
     if (!/^#(agenda|clientes|caja|mas)$/.test(location.hash)) location.hash = "agenda";
     mostrar();
     cargarClientes();
@@ -523,6 +526,62 @@
     res.activas = this.checked;
     guardarConfig("reservas", res);
   });
+  // ---------- avisos push en este celular ----------
+  var VAPID = "BIxy9sv-OLBoNCGig7VxnSgqBw9T4g-jRt8lPO1a_og1qNNyOB7MdnTKNApOD8q3suCiqti_gqIiuaOidfLVULY";
+  var sPush = document.getElementById("s-push"), pushTxt = document.getElementById("push-txt"), bPrueba = document.getElementById("b-push-prueba");
+  function llave(b) { b = b.replace(/-/g, "+").replace(/_/g, "/"); var r = atob(b + "===".slice((b.length + 3) % 4)); return Uint8Array.from(r, function (c) { return c.charCodeAt(0); }); }
+  async function regSW() { return navigator.serviceWorker.register("sw.js", { scope: "./" }); }
+  async function prepararPush() {
+    if (!("serviceWorker" in navigator) || !("PushManager" in window) || !("Notification" in window)) {
+      sPush.disabled = true;
+      pushTxt.textContent = /iP(hone|ad)/.test(navigator.userAgent)
+        ? "En iPhone: toca Compartir → \"Agregar a inicio\", abre el panel desde ese ícono y vuelve aquí."
+        : "Este navegador no permite notificaciones. Abre el panel en Chrome.";
+      return;
+    }
+    try {
+      var reg = await regSW();
+      var sub = await reg.pushManager.getSubscription();
+      sPush.checked = !!sub && Notification.permission === "granted";
+      if (sub && sPush.checked) await guardarSub(sub); // por si la base la borró
+    } catch (e) { sPush.checked = false; }
+    if (Notification.permission === "denied") pushTxt.textContent = "Bloqueaste las notificaciones. Actívalas en los ajustes del navegador para este sitio.";
+    bPrueba.hidden = !sPush.checked;
+  }
+  async function guardarSub(sub) {
+    var j = sub.toJSON();
+    var r = await sb.from("mb_push").upsert({ endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, equipo: navigator.userAgent.slice(0, 120) });
+    if (r.error) throw r.error;
+  }
+  sPush.addEventListener("change", async function () {
+    sPush.disabled = true;
+    try {
+      var reg = await regSW();
+      if (sPush.checked) {
+        if ((await Notification.requestPermission()) !== "granted") throw new Error("Sin permiso para notificaciones.");
+        await navigator.serviceWorker.ready;
+        var sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: llave(VAPID) });
+        await guardarSub(sub);
+        pushTxt.textContent = "Listo: este celular te avisa cada reserva nueva.";
+      } else {
+        var s0 = await reg.pushManager.getSubscription();
+        if (s0) { await sb.from("mb_push").delete().eq("endpoint", s0.endpoint); await s0.unsubscribe(); }
+        pushTxt.textContent = "Avisos apagados en este celular.";
+      }
+    } catch (e) {
+      sPush.checked = false;
+      pushTxt.textContent = "No se pudo activar: " + (e.message || e);
+    }
+    sPush.disabled = false;
+    bPrueba.hidden = !sPush.checked;
+  });
+  bPrueba.addEventListener("click", async function () {
+    bPrueba.disabled = true; bPrueba.textContent = "Enviando…";
+    var r = await sb.rpc("mb_aviso_prueba");
+    bPrueba.textContent = r.error ? "No se pudo: " + r.error.message : (r.data ? "Enviado, debe llegar en segundos" : "No hay celulares activados");
+    setTimeout(function () { bPrueba.disabled = false; bPrueba.textContent = "Mandar aviso de prueba"; }, 4000);
+  });
+
   async function guardarConfig(clave, valor) {
     st.config[clave] = valor;
     var r = await sb.from("mb_config").upsert({ clave: clave, valor: valor });

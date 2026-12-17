@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="panel.css?v=11">
+<link rel="stylesheet" href="panel.css?v=12">
 </head>
 <body>
 
@@ -99,6 +99,11 @@
     <div class="avisos">
       <label class="sw" for="s-abiertas"><div><b>Reservas en línea</b><span>Si lo apagas, nadie puede reservar en la página</span></div><input id="s-abiertas" type="checkbox"></label>
     </div>
+    <div class="tit"><h2>Avisos en este celular</h2></div>
+    <div class="avisos">
+      <label class="sw" for="s-push"><div><b>Avisarme cada reserva</b><span id="push-txt">Te llega una notificación cuando alguien reserva en la página</span></div><input id="s-push" type="checkbox"></label>
+    </div>
+    <button class="btn small ghost" type="button" id="b-push-prueba" hidden style="margin-top:8px">Mandar aviso de prueba</button>
     <div class="tit"><h2>Mi negocio</h2></div>
     <div class="grid" id="g-negocio"></div>
     <div class="tit"><h2>Próximamente</h2></div>
@@ -129,6 +134,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script src="../config.js?v=10"></script>
 <script src="../comun.js?v=10"></script>
-<script src="panel.js?v=10"></script>
+<script src="panel.js?v=11"></script>
 </body>
 </html>
